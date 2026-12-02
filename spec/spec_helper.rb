@@ -47,13 +47,6 @@ def load_payment(file_name)
   File.read(File.join(File.dirname(__FILE__), 'fixtures', "payments/#{file_name}"))
 end
 
-TEST_DB_PATH = "#{Dir.tmpdir}/#{ENV['TEST_ENV_NUMBER']}/spv"
-
-def create_test_chain
-  FileUtils.rm_r(TEST_DB_PATH) if Dir.exist?(TEST_DB_PATH)
-  Bitcoin::Store::SPVChain.new(Bitcoin::Store::DB::LevelDB.new(TEST_DB_PATH))
-end
-
 TEST_WALLET_PATH = "#{Dir.tmpdir}/#{ENV['TEST_ENV_NUMBER']}/wallet-test/"
 
 def test_wallet_path(wallet_id = 1)
@@ -69,13 +62,6 @@ end
 def test_master_key
   words = %w(abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about)
   Bitcoin::Wallet::MasterKey.recover_from_words(words)
-end
-
-TEST_UTXO_DB_PATH = Dir.tmpdir + '/db/test_utxo'
-
-def create_test_utxo_db()
-  FileUtils.rm_r(TEST_UTXO_DB_PATH) if Dir.exist?(TEST_UTXO_DB_PATH)
-  Bitcoin::Store::UtxoDB.new(TEST_UTXO_DB_PATH)
 end
 
 module Bitcoin
