@@ -28,7 +28,8 @@ end
 
 def fixture_file(relative_path)
   file = File.read(fixture_path(relative_path))
-  JSON.parse(file)
+  # some fixtures start with a // comment which names their source
+  JSON.parse(file, allow_comments: true)
 end
 
 def fixture_path(relative_path)
