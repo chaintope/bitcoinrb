@@ -21,28 +21,6 @@ Bitcoinrb supports following feature:
 * Taproot consensus([BIP-341](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki) and [BIP-342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki))
 * [Output script descriptor](https://github.com/chaintope/bitcoinrb/wiki/Output-Script-Descriptor) ([BIP-380](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki), [BIP-381](https://github.com/bitcoin/bips/blob/master/bip-0381.mediawiki), [BIP-382](https://github.com/bitcoin/bips/blob/master/bip-0382.mediawiki), [BIP-383](https://github.com/bitcoin/bips/blob/master/bip-0383.mediawiki), [BIP-384](https://github.com/bitcoin/bips/blob/master/bip-0384.mediawiki), [BIP-385](https://github.com/bitcoin/bips/blob/master/bip-0385.mediawiki), [BIP-386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki), [BIP-387](https://github.com/bitcoin/bips/blob/master/bip-0387.mediawiki), [BIP-390](https://github.com/bitcoin/bips/blob/master/bip-0390.mediawiki))
 
-## Requirements
-
-### use Node implementation
-
-If you use node features, please install level DB as follows.
-
-#### install LevelDB
-
-* for Ubuntu
-
-    $ sudo apt-get install libleveldb-dev
-
-+ for Mac
-
-    $ brew install leveldb
-
-and put `leveldb-native` in your Gemfile and run bundle install.
-
-```ruby
-gem 'leveldb-native'
-```
-
 ## Installation
 
 Add this line to your application's Gemfile:

@@ -95,7 +95,7 @@ module Bitcoin
     @current_chain
   end
 
-  # base dir path that store blockchain data and wallet data
+  # base dir path that store blockchain data
   def self.base_dir
     "#{Dir.home}/.bitcoinrb/#{@chain_param}"
   end

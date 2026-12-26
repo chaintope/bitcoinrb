@@ -68,15 +68,15 @@ Still in scope but lower priority:
 
 Out of scope:
 
-- `lib/bitcoin/wallet/` (`Bitcoin::Wallet::*`, LevelDB-backed wallet): experimental, reads only its own local database.
+- `lib/bitcoin/wallet/` (`Bitcoin::Wallet::MasterKey`): experimental.
 - `lib/bitcoin/chainparams/*.yml` and anything configured by the application itself (chain params, file paths, `SECP256K1_LIB_PATH`).
 - `spec/` (including `spec/bitcoin/script/test_script_parser.rb` and the prebuilt `spec/lib/libsecp256k1.so`), `bin/`.
-- Bugs in third-party gems (`ecdsa`, `ecdsa_ext`, `bip-schnorr`, `bech32`, `secp256k1rb`, `leveldb-native`, ...) and in
+- Bugs in third-party gems (`ecdsa`, `ecdsa_ext`, `bip-schnorr`, `bech32`, `secp256k1rb`, ...) and in
   libsecp256k1 itself, unless bitcoinrb calls them in a way that is wrong.
 
 ## How to exercise it
 
-- The image has Ruby 4.0, all gems from the Gemfile/gemspec, LevelDB and libsecp256k1 (built from source at
+- The image has Ruby 4.0, all gems from the Gemfile/gemspec and libsecp256k1 (built from source at
   `/usr/local/lib/libsecp256k1.so`). No network is needed.
 - Run everything: `bundle exec rspec` (in `/src`). One file: `bundle exec rspec spec/bitcoin/tx_spec.rb`.
   Parallel: `bundle exec parallel_rspec spec/`.

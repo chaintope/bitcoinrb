@@ -7,12 +7,10 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8
 
 # Native dependencies:
-#   - libleveldb-dev: the leveldb-native gem (used by Bitcoin::Wallet and the SPV/UTXO stores in the specs)
 #   - autoconf/automake/libtool: building libsecp256k1 below
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates build-essential git pkg-config \
       autoconf automake libtool \
-      libleveldb-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # libsecp256k1, used through FFI (secp256k1rb gem) when SECP256K1_LIB_PATH is set.
@@ -43,5 +41,5 @@ WORKDIR /src
 RUN bundle install --jobs "$(nproc)" --retry 3
 
 # Run the specs so the image is known to work, without failing the build on a failing example.
-# The specs do not need the network: RPC calls are stubbed with WebMock, and LevelDB data goes to Dir.tmpdir.
+# The specs do not need the network: RPC calls are stubbed with WebMock.
 RUN bundle exec rspec --format progress || echo "WARNING: rspec reported failures"

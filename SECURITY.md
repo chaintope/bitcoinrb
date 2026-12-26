@@ -44,6 +44,6 @@ In scope:
 Out of scope:
 
 - The experimental wallet under `lib/bitcoin/wallet/`.
-- Vulnerabilities in dependencies themselves, such as libsecp256k1, LevelDB and other gems that bitcoinrb uses.
+- Vulnerabilities in dependencies themselves, such as libsecp256k1 and other gems that bitcoinrb uses.
   Please report these to the respective upstream projects. If bitcoinrb uses a dependency incorrectly, that is in scope.
 - Test code and fixtures under `spec/`.

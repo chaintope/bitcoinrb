@@ -47,18 +47,6 @@ def load_payment(file_name)
   File.read(File.join(File.dirname(__FILE__), 'fixtures', "payments/#{file_name}"))
 end
 
-TEST_WALLET_PATH = "#{Dir.tmpdir}/#{ENV['TEST_ENV_NUMBER']}/wallet-test/"
-
-def test_wallet_path(wallet_id = 1)
-  "#{TEST_WALLET_PATH}wallet#{wallet_id}/"
-end
-
-def create_test_wallet(wallet_id = 1, purpose = Bitcoin::Wallet::Account::PURPOSE_TYPE[:native_segwit])
-  path = test_wallet_path(wallet_id)
-  FileUtils.rm_r(path) if Dir.exist?(path)
-  Bitcoin::Wallet::Base.create(wallet_id, TEST_WALLET_PATH, purpose)
-end
-
 def test_master_key
   words = %w(abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about)
   Bitcoin::Wallet::MasterKey.recover_from_words(words)

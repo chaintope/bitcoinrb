@@ -4,7 +4,6 @@ source 'https://rubygems.org'
 gemspec
 
 gem 'parallel_tests'
-gem 'leveldb-native'
 gem 'bundler'
 gem 'rake', '>= 12.3.3'
 gem 'rspec', '~> 3.0'
